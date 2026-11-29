@@ -15,7 +15,7 @@ Utilizamos a ferramenta de modelagem de dados dbdiagram.io para criação do mod
 Arquivo fonte: 
 
 ### Dicionário de Dados
-As informações sobre as tabelas e índices foram documentados na planilha ... [Relatorio_Final.docx](./Relatorio_Final.docx)
+As informações sobre as tabelas e índices foram documentados na planilha ... [Dicionario_de_Dados.xlsx](./Dicionario_de_Dados.xlsx)
 
 ### Scripts SQL
 Para este projeto foi utilizado o banco de dados [Azure SQL](https://azure.microsoft.com/pt-br/products/azure-sql/database) <br>
