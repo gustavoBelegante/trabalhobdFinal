@@ -1,0 +1,3 @@
+CREATE INDEX IX_PRODUTO_VARIACAO_ESTOQUE
+ON PRODUTO_VARIACAO (qtd_estoque_atual, estoque_minimo);
+GO
