@@ -31,7 +31,23 @@ Abaixo, segue os scripts SQL separados por tipo:
 
 ### Código Fonte do CRUD
 
+- Linguagem de Programação C# .NET.<br>
+- Framework .NET 4.6
+- Projeto Windows Forms
+- Biblioteca Entity Framework para SQL Server (nativo)
+
 ### Passos para execução do CRUD
+
+1. Instrução 1.
+```
+código 1
+```
+1. Instrução 2.
+```
+código 2
+```
+
+[Codigo Fonte](crud/)
 
 ### Relatório Final
 O relatório final está disponível no arquivo ...[Relatorio_Final.docx](./Relatorio_Final.docx)
