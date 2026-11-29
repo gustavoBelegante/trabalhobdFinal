@@ -4,10 +4,10 @@ Este projeto consiste na criação de um modelo físico de um banco de dados par
 
 ### Integrantes
 
-Andriele Alves de Oliveira - andrieleoliveira
-Gustavo Freitas Belegante - gustavoBelegante
-Matheus Kanareki - matheuskanareki
-Vinicius Bertier de Souza - vbertier7
+Andriele Alves de Oliveira - andrieleoliveira1<br>
+Gustavo Freitas Belegante - gustavoBelegante1<br>
+Matheus Kanareki - matheuskanareki1<br>
+Vinicius Bertier de Souza - vbertier71<br>
 
 ### Modelo Físico
 
