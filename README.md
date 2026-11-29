@@ -15,7 +15,7 @@ Utilizamos a ferramenta de modelagem de dados dbdiagram.io para criação do mod
 Arquivo fonte: 
 
 ### Dicionário de Dados
-As informações sobre as tabelas e índices foram documentados na planilha ...
+As informações sobre as tabelas e índices foram documentados na planilha ... [Relatorio_Final.docx](./Relatorio_Final.docx)
 
 ### Scripts SQL
 Para este projeto foi utilizado o banco de dados [Azure SQL](https://azure.microsoft.com/pt-br/products/azure-sql/database) <br>
@@ -34,7 +34,7 @@ Abaixo, segue os scripts SQL separados por tipo:
 ### Passos para execução do CRUD
 
 ### Relatório Final
-O relatório final está disponível no arquivo ...
+O relatório final está disponível no arquivo ...[Relatorio_Final.docx](./Relatorio_Final.docx)
 
 ### Referências Bibliográticas
 
