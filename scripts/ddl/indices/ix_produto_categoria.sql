@@ -1,0 +1,4 @@
+CREATE INDEX IX_PRODUTO_CATEGORIA
+ON PRODUTO (id_categoria)
+INCLUDE (nome, preco_venda);
+GO
