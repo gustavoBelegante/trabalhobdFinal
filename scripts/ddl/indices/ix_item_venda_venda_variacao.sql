@@ -1,0 +1,4 @@
+CREATE INDEX IX_ITEM_VENDA_VENDA_VARIACAO
+ON ITEM_VENDA (id_venda, id_variacao)
+INCLUDE (quantidade);
+GO
