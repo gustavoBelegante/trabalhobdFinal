@@ -17,7 +17,7 @@ Arquivo fonte:
 ![Diagrama do modelo físico do banco de dados](modelo_fisico/Modelo%20Físico%20-%20Trabalho%20Final%20BD.png)
 
 ### Dicionário de Dados
-As informações sobre as tabelas e índices foram documentados na planilha [Dicionario_de_Dados.xlsx](./Dicionario_de_Dados.xlsx)
+As informações sobre as tabelas e índices foram documentados na planilha [Dicionário de dados](dicionario_dados/Dicionario_de_Dados.xlsx)
 
 ### Scripts SQL
 Para este projeto foi utilizado o banco de dados [Azure SQL](https://azure.microsoft.com/pt-br/products/azure-sql/database) <br>
@@ -52,7 +52,7 @@ código 2
 [Codigo Fonte](crud/)
 
 ### Relatório Final
-O relatório final está disponível no arquivo [Relatorio_Final.docx](./Relatorio_Final.docx)
+O relatório final está disponível no arquivo [Relatório Final](relatorio-final/Relatorio_Final.docx)
 
 ### Referências Bibliográticas
 
