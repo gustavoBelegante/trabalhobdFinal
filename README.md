@@ -29,6 +29,21 @@ As informações sobre as tabelas e índices foram documentados na planilha [Dic
 Para este projeto foi utilizado o banco de dados [Azure SQL](https://azure.microsoft.com/pt-br/products/azure-sql/database) <br>
 Este é o procedimento para criação do banco de dados Azure SQL [Criando SQL Azure serverless no Azure gratuito - Sem cartão de crédito](https://github.com/jlsilva01/sql-azure-satc).
 
+### Como preparar o banco de dados
+
+1. **Crie ou selecione o banco.** No SQL Server local, execute
+   `scripts/ddl/criar_banco.sql` pelo SSMS. Se estiver usando o Azure SQL
+   e o banco já tiver sido criado no portal, conecte-se diretamente a ele.
+2. **Crie as tabelas.** Em uma janela de consulta conectada ao banco
+   `EstoqueEcommerce`, execute `scripts/ddl/tabelas/CreateDDL.sql`.
+   Esse é o script principal e já cria as 13 tabelas na ordem necessária.
+   Os arquivos individuais da pasta `tabelas` servem para consulta.
+3. **Popule as tabelas.** No mesmo banco, execute
+   `scripts/dml/popula_tabelas.sql`. Execute a carga inicial uma vez,
+   em um banco com as tabelas vazias.
+4. **Crie os índices adicionais.** Execute os scripts `.sql` da pasta
+   `scripts/ddl/indices/`.
+
 Abaixo, segue os scripts SQL separados por tipo:
 + [Tabelas](scripts/ddl/tabelas)
 + [Índices](scripts/ddl/indices)
