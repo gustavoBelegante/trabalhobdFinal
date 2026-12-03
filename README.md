@@ -10,10 +10,10 @@ Ajuste em relação ao seu rascunho: no código que você enviou, a biblioteca u
 
 ### Integrantes
 
-Andriele Alves de Oliveira - andrieleoliveira1<br>
-Gustavo Freitas Belegante - gustavoBelegante1<br>
-Matheus Kanareki - matheuskanareki1<br>
-Vinicius Bertier de Souza - vbertier71<br>
+Andriele Alves de Oliveira - andrieleoliveira<br>
+Gustavo Freitas Belegante - gustavoBelegante<br>
+Matheus Kanareki - matheuskanareki<br>
+Vinicius Bertier de Souza - vbertier7<br>
 
 ### Modelo Físico
 
