@@ -37,3 +37,35 @@ SET @dias_cobertura = @estoque / @media_diaria;
 RETURN @dias_cobertura;
 END;
 GO
+
+;WITH Cobertura AS (
+    SELECT
+        p.nome AS produto,
+        c.nome_cor AS cor,
+        t.sigla AS tamanho,
+        pv.sku_codigo,
+        pv.qtd_estoque_atual,
+        dbo.fn_dias_cobertura_estoque(
+            pv.id_variacao,
+            '2026-11-01',
+            '2026-11-26'
+        ) AS dias_cobertura
+    FROM dbo.PRODUTO_VARIACAO AS pv
+    INNER JOIN dbo.PRODUTO AS p
+        ON p.id_produto = pv.id_produto
+    INNER JOIN dbo.COR AS c
+        ON c.id_cor = pv.id_cor
+    INNER JOIN dbo.TAMANHO AS t
+        ON t.id_tamanho = pv.id_tamanho
+)
+SELECT
+    produto,
+    cor,
+    tamanho,
+    sku_codigo,
+    qtd_estoque_atual,
+    dias_cobertura
+FROM Cobertura
+ORDER BY
+    CASE WHEN dias_cobertura IS NULL THEN 1 ELSE 0 END,
+    dias_cobertura;
