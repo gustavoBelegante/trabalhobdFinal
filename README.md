@@ -59,34 +59,111 @@ Abaixo, segue os scripts SQL separados por tipo:
 - Projeto Windows Forms
 - Biblioteca Entity Framework para SQL Server (nativo)
 
-## Passos para execução do CRUD
+## Passos para a execução do CRUD
 
-1. **Prepare o banco de dados.** Abra o SQL Server Management Studio (SSMS), conecte-se à sua instância do SQL Server e execute os scripts SQL do projeto. Execute primeiro os scripts de criação do banco e das tabelas e, depois, os scripts de inserção dos dados. Verifique se há categorias e marcas cadastradas, pois elas são necessárias para cadastrar um produto.
+### 1. Instale os pré-requisitos
 
-   ```sql
-   USE [EstoqueEcommerce];
-   SELECT id_categoria, nome FROM dbo.CATEGORIA;
-   SELECT id_marca, nome FROM dbo.MARCA;
-   ```
+- Git, para clonar o repositório.
+- SQL Server, para hospedar o banco de dados.
+- SQL Server Management Studio (SSMS), para executar os scripts SQL.
+- SDK do .NET compatível com o `TargetFramework` definido no arquivo `.csproj` do CRUD.
 
-2. **Configure a conexão.** Abra o projeto no Visual Studio e localize a classe `ConexaoBanco`. Ajuste a string de conexão com o nome da sua instância do SQL Server e o nome do banco. O exemplo abaixo usa autenticação do Windows.
+### 2. Clone o repositório
 
-   ```text
-   Server=NOME_DA_INSTANCIA;Database=EstoqueEcommerce;Integrated Security=True;
-   ```
+No CMD do Windows, abra a pasta onde deseja guardar o projeto e execute:
 
-3. **Execute a aplicação.** No Visual Studio, restaure os pacotes NuGet do projeto, incluindo `Microsoft.Data.SqlClient`, e pressione `F5`. Ao abrir, o formulário carrega as categorias, as marcas e os produtos cadastrados no banco.
+```cmd
+git clone https://github.com/gustavoBelegante/trabalhobdFinal.git
+cd trabalhobdFinal
+```
 
-4. **Teste as operações do CRUD.**
-   - **Cadastrar:** informe o nome, um preço de venda maior que zero, a categoria e a marca. Se desejar, preencha a descrição e a composição do tecido. Clique em **Cadastrar**.
-   - **Consultar:** veja os produtos na tabela e clique em uma linha para carregar os dados no formulário.
-   - **Atualizar:** selecione um produto, altere os campos desejados e clique em **Atualizar**.
-   - **Excluir:** selecione um produto, clique em **Excluir** e confirme. Se houver registros vinculados que impeçam a exclusão, a aplicação exibirá uma mensagem.
+### 3. Crie o banco de dados
+
+Abra o SSMS, conecte-se à sua instância do SQL Server e clique em **Nova Consulta**. Execute:
+
+```sql
+CREATE DATABASE EstoqueEcommerce;
+GO
+```
+
+Se o script de criação das tabelas já contiver `CREATE DATABASE EstoqueEcommerce`, pule esse comando e execute a criação pelo próprio arquivo.
+
+### 4. Execute os scripts SQL
+
+No SSMS, abra os arquivos `.sql` do repositório. Em **cada aba**, selecione o banco `EstoqueEcommerce` no menu de bancos ou coloque este trecho no início do script:
+
+```sql
+USE EstoqueEcommerce;
+GO
+```
+
+Execute os arquivos nesta ordem, usando **F5** e verificando a aba **Mensagens** antes de passar ao próximo:
+
+| Ordem | Arquivo ou pasta | O que faz |
+| --- | --- | --- |
+| 1 | `CreateDDL.sql` | Cria as tabelas e suas restrições. Se o repositório usa arquivos separados em `scripts/ddl/tabelas`, execute primeiro as tabelas referenciadas por chaves estrangeiras. |
+| 2 | `InsertDML.sql` | Carrega os dados de exemplo. Execute o arquivo completo, na ordem em que os `INSERT`s aparecem. |
+| 3 | `scripts/ddl/funcoes/` | Cria as funções usadas pelo projeto. |
+| 4 | `scripts/ddl/procedimentos-armazenados/` | Cria as procedures. |
+| 5 | `scripts/ddl/gatilhos/` | Cria os triggers executados nas operações do sistema. |
+| 6 | `scripts/ddl/indices/` | Cria os índices. Execute cada arquivo `.sql` da pasta. |
+
+Se algum objeto já foi criado pelo `CreateDDL.sql`, execute apenas uma versão dele. Os gatilhos criados após o `InsertDML.sql` passam a atuar nas operações seguintes. Se os dados de exemplo dependem de algum gatilho para preencher ou atualizar valores, crie esse gatilho antes de rodar o `InsertDML.sql`.
+
+Para conferir se a carga inicial funcionou, execute em uma nova consulta:
+
+```sql
+USE EstoqueEcommerce;
+GO
+
+SELECT TOP (5) * FROM PRODUTO;
+SELECT TOP (5) * FROM PRODUTO_VARIACAO;
+SELECT TOP (5) * FROM VENDA;
+```
+
+### 5. Configure a conexão do CRUD
+
+Na pasta `crud`, localize onde o projeto define a string de conexão. Procure por `ConnectionStrings` ou `UseSqlServer` nos arquivos do projeto.
+
+Configure a conexão com o **mesmo servidor usado no SSMS** e o banco `EstoqueEcommerce`. Exemplo para autenticação do Windows no ambiente local:
+
+```text
+Server=SEU_SERVIDOR;Database=EstoqueEcommerce;Trusted_Connection=True;TrustServerCertificate=True;
+```
+
+Substitua `SEU_SERVIDOR` pelo nome que aparece na tela de conexão do SSMS. Se usar autenticação do SQL Server, configure seu usuário e senha localmente.
+
+### 6. Execute o CRUD
+
+No CMD, a partir da raiz do repositório, localize o arquivo de projeto:
+
+```cmd
+dir /s /b crud\*.csproj
+```
+
+Entre na pasta que contém o `.csproj` do aplicativo CRUD e execute:
+
+```cmd
+dotnet restore
+dotnet run
+```
+
+Com o aplicativo aberto, faça uma consulta pelo CRUD para confirmar que ele está acessando o banco e exibindo os dados carregados.
+
+### 7. Execute as consultas do trabalho
+
+Abra os scripts das perguntas no SSMS, selecione `EstoqueEcommerce` e execute uma consulta por vez. Se uma consulta começar com `WITH`, selecione o bloco inteiro, incluindo todas as CTEs e o `SELECT` final.
    
 [Codigo Fonte](crud/)
 
 ### Relatório Final
 O relatório final está disponível no arquivo [Relatório Final](relatorio-final/Relatorio_Final.docx)
 
-### Referências Bibliográticas
+### Referências bibliográficas
 
+- Microsoft Learn — [Expressões de tabela comuns (CTEs) em Transact-SQL](https://learn.microsoft.com/pt-br/sql/t-sql/queries/with-common-table-expression-transact-sql)
+- Microsoft Learn — [CREATE TRIGGER (Transact-SQL)](https://learn.microsoft.com/pt-br/sql/t-sql/statements/create-trigger-transact-sql)
+- Microsoft Learn — [CREATE INDEX (Transact-SQL)](https://learn.microsoft.com/pt-br/sql/t-sql/statements/create-index-transact-sql)
+- Microsoft Learn — [CREATE FUNCTION (Transact-SQL)](https://learn.microsoft.com/pt-br/sql/t-sql/statements/create-function-transact-sql)
+- Microsoft Learn — [Criar um procedimento armazenado](https://learn.microsoft.com/pt-br/sql/relational-databases/stored-procedures/create-a-stored-procedure)
+- Microsoft Learn — [Visão geral do Entity Framework Core](https://learn.microsoft.com/pt-br/ef/core/)
